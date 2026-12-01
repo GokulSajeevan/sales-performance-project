@@ -1,0 +1,7 @@
+# Raw data stays out of git (large, and the licence asks for attribution; README links to Kaggle)
+data/raw/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.env
+~$*
