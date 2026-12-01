@@ -110,3 +110,9 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - Q3-2018: base 2,589,796.59 (−9.1% vs Q2 2,849,730.26), stretch 2,817,698.69 (+8.8%), old rule 3,077,708.68. Jul–Aug actual 1,726,904.37 = 100.0% of base vs 84.2% of old rule. Landing estimate 2,575,764.47. Per-AM split by Q2 share (SYNTHETIC).
 - Caveats: 20 months only; naive misses Q4 Black Friday.
 - Tomorrow's first step: Power BI Desktop → connect to PostgreSQL `olist_perf`, import core views/tables, build the data model (relationships to dim_date/dim_seller/dim_am).
+
+### Day 7 (partial)
+- `powerbi/olist_performance.pbix` (Import mode). 8 tables: dim_date (marked date table), dim_am, dim_seller, dim_product, fact_order_items, fact_orders, v_account_scorecard, v_am_commission. Deleted auto-detected relationships (orders↔items, dim_am→scorecard, dim_seller↔scorecard 1:1). Final: 7 single-direction many-to-one relationships (items→date/product/seller/scorecard, orders→date, seller→am, commission→am).
+- `_Measures` table: GMV, Orders (DISTINCTCOUNT on items), AOV, Active Sellers, GMV PM/MoM %, GMV PY/YoY %, Late % (excludes undelivered), Avg Review, Accounts, Account GMV, Target GMV, Comp Actual GMV, Attainment %, Commission, Activation Bonus, Total Payout.
+- Page `Check` reconciles to SQL: GMV 13,449,529.68, orders 97,905, AOV 137.37, active sellers 3,029, accounts 3,029, payout 888,853.00, commission 772,553.00. Page 1 Executive overview ✓ (2018 GMV 7.34M; Nov-2017 MoM 52.1%; overall late 6.8%, review 4.12). Page 2 Account scorecard ✓ (At risk 450 / 5.77M; Tier A 211 / 5.21M); conditional-format rules must use Number, not Percent.
+- Tomorrow's first step: finish Day 7 → page 3 Targets & commission (checks: payout 888,853.00; 2018Q2 attainment 94.5%, payout 148,009.71), optionally set line interpolation to Linear on page 2; then Day 8 (pages 4–5, reconciliation doc, Power Automate).
