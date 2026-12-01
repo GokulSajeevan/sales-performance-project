@@ -103,3 +103,10 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
   3. Black Friday 24 Nov 2017: 1,166 orders, R$152,653.74 (~8× a normal day).
 - `sql/11_excel_export.sql` → `excel/inputs/` (sales_items.csv git-ignored). Gokul built `excel/commission_model.xlsx` himself (Power Query tables, named plan parameters, SUMIFS calc from 111,752 item rows). **Reconciles to SQL: total 888,853.00, commission 772,553.00, 0 of 50 rows differ** (`docs/excel_reconciliation.md`).
 - Tomorrow's first step: `python/forecast.py`, a Q3-2018 GMV forecast (seasonal naive vs. simple regression/ETS), backtested on a holdout, with MAPE; then base/stretch targets.
+
+### Day 6
+- `sql/12_forecast_export.sql` → `data/forecast/`; `python/forecast.py` → backtests, `q3_2018_targets_by_am.csv`, `docs/img/forecast.png`; write-up `docs/forecast.md`.
+- Backtest MAPE (rolling 1-month, Jan–Aug 2018 / holdout Jul–Aug trained to Jun): naive 8.8 / 1.7 (best); old rule +8% 11.3 / 18.8; ETS damped 13.5 / 25.9; linear trend 14.4 / 30.0; seasonal naive 57.7 / 38.5. Trend/ETS overshoot because they learn 2017 growth; GMV has plateaued.
+- Q3-2018: base 2,589,796.59 (−9.1% vs Q2 2,849,730.26), stretch 2,817,698.69 (+8.8%), old rule 3,077,708.68. Jul–Aug actual 1,726,904.37 = 100.0% of base vs 84.2% of old rule. Landing estimate 2,575,764.47. Per-AM split by Q2 share (SYNTHETIC).
+- Caveats: 20 months only; naive misses Q4 Black Friday.
+- Tomorrow's first step: Power BI Desktop → connect to PostgreSQL `olist_perf`, import core views/tables, build the data model (relationships to dim_date/dim_seller/dim_am).
