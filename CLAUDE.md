@@ -95,3 +95,11 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - `sql/09_commission.sql` view `core.v_am_commission` (50 rows). Team attainment: 2017Q2 151.1%, Q3 116.3%, Q4 127.5%, 2018Q1 105.3%, 2018Q2 94.5% (3 of 10 hit). Totals: commission 772,553.00 + bonus 116,300 = **888,853.00**; max row 24,000 (cap works). Payout/GMV fell from 15.9% (2017Q2) to 5.2% (2018Q2).
 - Story: 2017 targets were too easy (organic growth > plan uplift → windfall payouts, cap hit); 2018Q2 targets assumed ~9% growth vs 3.1% actual. My Day-3 guess that 2018Q1 would miss was wrong: Q1 grew 14.9%, team hit 105.3%. Joao has the highest average attainment (143.4%) but the lowest payout (70,176.70), because of the cap and his small book (fewer new accounts) → averages mislead.
 - Tomorrow's first step: `sql/10_root_cause.sql`, a deep-dive into why the top at-risk accounts fell (category, delivery, reviews, prices, Black Friday), then the Excel commission model.
+
+### Day 5
+- `sql/10_root_cause.sql` + `docs/root_cause.md`. Findings:
+  1. At-risk Tier A (211) GMV 1.42M → 0.61M (−57.4%, Mar–May vs Jun–Aug 2018), mostly volume (orders −53.9%); other accounts +28.5%. They lost share inside the same categories (e.g. watches_gifts 64.7% → 38.5%), so demand moved to other sellers. Service didn't cause it (late 10.4% → 2.7%). Caveat: the group is selected for decline.
+  2. Late delivery drives bad reviews: on time 4.29 stars vs 8+ days late 1.70 (79.3% 1–2 star). Service crises Nov 2017 (12.4% late) and Feb–Mar 2018 (14.1%, 19.0%). Recent late % is right-censored.
+  3. Black Friday 24 Nov 2017: 1,166 orders, R$152,653.74 (~8× a normal day).
+- `sql/11_excel_export.sql` → `excel/inputs/` (sales_items.csv git-ignored). Gokul built `excel/commission_model.xlsx` himself (Power Query tables, named plan parameters, SUMIFS calc from 111,752 item rows). **Reconciles to SQL: total 888,853.00, commission 772,553.00, 0 of 50 rows differ** (`docs/excel_reconciliation.md`).
+- Tomorrow's first step: `python/forecast.py`, a Q3-2018 GMV forecast (seasonal naive vs. simple regression/ETS), backtested on a holdout, with MAPE; then base/stretch targets.
