@@ -74,5 +74,15 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - Result: **97,905 valid orders, valid GMV 13,449,529.68 BRL**; raw = valid + excluded, diff 0.00.
 - Valid-order filter for all later work: `staging.orders.exclusion_rule IS NULL`.
 - Notes for later: Nov-2017 spike (7,544 orders, likely Black Friday) → root-cause story. Data ends Aug-2018 → Day 6 forecasts Q3-2018, backtest on Jul–Aug.
-- Open: licence name from the Kaggle page not yet confirmed; git init (commands given end of Day 2).
+- git repo initialised; first commit 39a394d (branch `master`).
+- Licence confirmed on the Kaggle page: CC BY-NC-SA 4.0.
 - Tomorrow's first step: write `python/make_synthetic.py` (seeded AM assignments + quarterly targets for sellers).
+
+### Day 3
+- File numbering shifted vs plan: `05_core.sql`, `06_kpis.sql` (Day 4 starts at `07_`).
+- `python/make_synthetic.py` (seed 42) → `data/synthetic/`: 10 AMs in 4 territories (SP has 5); all 3,095 sellers assigned at random within their territory (book sizes 140–396); uplift % per AM per quarter for 2017Q2–2018Q2 = company plan (15/12/12/10/8%) ± AM noise. Loaded into schema `synthetic` (all SYNTHETIC).
+- Target rule: `target(AM,Q) = actual(AM,Q-1) × (1+uplift)`. It deliberately ignores seasonality, so expect misses in 2018Q1/Q2 (good root-cause story; Day 6 forecast offers a better method).
+- `sql/05_core.sql` star schema: fact_order_items (111,752 rows, item grain), fact_orders (97,905, order grain, with late flag/delivery days/review), dim_date, dim_seller (+synthetic AM), dim_am, dim_product, am_quarter_target (50 rows). GMV 13,449,529.68 in both facts = Day 2. 3,029 sellers have sales; 1,274 multi-seller orders (so seller GMV must come from item grain).
+- `sql/06_kpis.sql` views `core.v_kpi_monthly`, `core.v_kpi_quarterly` (Power BI will reuse them).
+- Findings: Jan–Aug 2018 vs 2017: GMV +138.3% (3.08M → 7.34M), orders +137.3%, so growth is volume-driven (AOV flat ~R$136) and active sellers rose 226 → 1,266. Growth is slowing: QoQ 75.5% → 30.7% → 43.1% → 14.9% → 3.1%; monthly GMV has plateaued at ~0.85–0.99M since Jan 2018. Nov 2017 +52.1% MoM (Black Friday), Dec −26.1%. 2018Q3 has only 2 months (−39.4% QoQ is an artefact).
+- Tomorrow's first step: `sql/07_retention.sql` seller cohort retention, then account scorecards.

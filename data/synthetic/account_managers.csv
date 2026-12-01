@@ -1,0 +1,11 @@
+am_id,am_name,territory,is_synthetic
+AM01,Ana,Sao Paulo,True
+AM02,Bruno,Sao Paulo,True
+AM03,Carla,Sao Paulo,True
+AM04,Diego,Sao Paulo,True
+AM05,Elisa,Sao Paulo,True
+AM06,Felipe,South,True
+AM07,Gabriela,South,True
+AM08,Henrique,Southeast (ex-SP),True
+AM09,Isabela,Southeast (ex-SP),True
+AM10,Joao,North/Northeast/Centre-West,True
