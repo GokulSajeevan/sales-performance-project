@@ -129,3 +129,9 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - `sql/14_crm_export.sql` → `crm/hubspot_companies.csv`: 537 Tier-A accounts (At risk 211 / 5,211,461.57; Growing 97; Churned 90; Stable 87; New 52). Company name = "Olist seller " + first 8 chars of seller_id (sellers have no public names).
 - Gokul set up HubSpot free CRM (personal Gmail, no Gmail sync) and imported it as Companies ("Olist Tier A accounts (Day 9)"): 537 rows → 537 new records, 0 errors. 9 custom properties: seller_id (unique), account_tier, account_health, top_category, account_manager_synthetic (dropdowns); lifetime_gmv_brl, recent_vs_prior_pct, avg_review, late_pct (Number).
 - Next session's first step: in HubSpot, check the filter account_health = At risk → 211 (screenshot `docs/img/crm_at_risk.png`); build a saved view/report (e.g. at-risk Tier A by AM, GMV) + screenshot; then `python/weekly_summary.py`.
+
+### Day 9 (session 2) — 2026-12-07 — Day 9 complete
+- HubSpot saved view "At-risk Tier A": filter account_health = At risk → **211 companies** ✓; columns City, account_manager_synthetic, lifetime_gmv_brl (sorted desc), recent_vs_prior_pct; top rows match SQL (229,237.63 / −36.3 …). Screenshot `docs/img/crm_at_risk.png`.
+- `python/weekly_summary.py`: reads latest `reports/<date>/` pack → `summary_facts.md` (facts + prompt); `--check` flags any number in a narrative not in the facts. Data-completeness guard: trailing week of 2018-08-20 (1,058 orders vs median 1,650) left out — the extract tails off (daily orders ~250 → ~70 by 24–26 Aug), not a real −48% drop. Latest complete week 2018-08-13: GMV 244,675.59 (−11.3% WoW).
+- `docs/weekly_summary_example.md`: narrative drafted with Claude, reviewed by Gokul; `--check` PASSED.
+- Tomorrow's first step: Day 10 → PowerPoint business review deck (8–10 slides), then README, resume bullets, LinkedIn post, push to GitHub.
