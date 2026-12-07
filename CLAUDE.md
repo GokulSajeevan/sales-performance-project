@@ -124,3 +124,8 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - `docs/reconciliation.md`: 21 Power BI figures vs SQL, 21 match.
 - Power Automate **Desktop** (personal Microsoft account; no email, no cloud): flow "Weekly KPI refresh" = Run PowerShell `scripts/weekly_refresh.ps1` (password via pgpass.conf) → `sql/13_weekly_snapshot.sql` writes 4 CSVs to `reports/YYYY-MM-DD/` (git-ignored) + `reports/run_log.csv` → If ScriptError empty: show output, Else: show error. Ran OK (4 files). Manual trigger; scheduling would need premium/cloud flow (state this honestly). Note: ScriptError variable must be toggled on under "Variables produced".
 - Tomorrow's first step: Day 9 → HubSpot free CRM: Gokul signs up; Claude prepares an accounts import CSV (top accounts from v_account_scorecard, SYNTHETIC AM as owner field); then `python/weekly_summary.py`.
+
+### Day 9 (session 1 of 2, ~1h) — 2026-12-07
+- `sql/14_crm_export.sql` → `crm/hubspot_companies.csv`: 537 Tier-A accounts (At risk 211 / 5,211,461.57; Growing 97; Churned 90; Stable 87; New 52). Company name = "Olist seller " + first 8 chars of seller_id (sellers have no public names).
+- Gokul set up HubSpot free CRM (personal Gmail, no Gmail sync) and imported it as Companies ("Olist Tier A accounts (Day 9)"): 537 rows → 537 new records, 0 errors. 9 custom properties: seller_id (unique), account_tier, account_health, top_category, account_manager_synthetic (dropdowns); lifetime_gmv_brl, recent_vs_prior_pct, avg_review, late_pct (Number).
+- Next session's first step: in HubSpot, check the filter account_health = At risk → 211 (screenshot `docs/img/crm_at_risk.png`); build a saved view/report (e.g. at-risk Tier A by AM, GMV) + screenshot; then `python/weekly_summary.py`.
