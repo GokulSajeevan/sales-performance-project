@@ -135,3 +135,10 @@ Buffer rule: if a day slips, cut scope from Power BI page 5 or the Excel formatt
 - `python/weekly_summary.py`: reads latest `reports/<date>/` pack → `summary_facts.md` (facts + prompt); `--check` flags any number in a narrative not in the facts. Data-completeness guard: trailing week of 2018-08-20 (1,058 orders vs median 1,650) left out — the extract tails off (daily orders ~250 → ~70 by 24–26 Aug), not a real −48% drop. Latest complete week 2018-08-13: GMV 244,675.59 (−11.3% WoW).
 - `docs/weekly_summary_example.md`: narrative drafted with Claude, reviewed by Gokul; `--check` PASSED.
 - Tomorrow's first step: Day 10 → PowerPoint business review deck (8–10 slides), then README, resume bullets, LinkedIn post, push to GitHub.
+
+### Day 10 — 2026-12-07 — PROJECT COMPLETE
+- `deck/olist_business_review.pptx` (11 slides, built by Gokul; navy title, Segoe UI); every number checked against SQL/docs. Outline `deck/deck_outline.md`, images `deck/img/`.
+- `README.md`: findings, architecture, trust/reconciliation, dashboard, reproduce steps, limitations, Olist CC BY-NC-SA 4.0 credit.
+- `career/resume_and_linkedin.md` (git-ignored): 6 resume bullets, short version, LinkedIn post, repo link filled in.
+- Committed 4540bd0; published via GitHub Desktop: https://github.com/GokulSajeevan/sales-performance-project (branch `master`).
+- Optional next steps: post on LinkedIn; pin the repo on the GitHub profile; add the bullets to the resume.
